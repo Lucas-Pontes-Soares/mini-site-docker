@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornal Lucão Docker - Dockerfile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+
+    <!-- Barra de Navegação -->
+    <nav class="nav-bar">
+        <a href="/pages/section-about-docker.html">Seção 1: Sobre Docker</a>
+        <a href="#" class="active-nav">Seção 2: Dockerfile</a>
+        <a href="/pages/section-commands.html">Seção 3: Comandos</a>
+    </nav>
+
+    <div class="newspaper-container">
+        <header>
+            <h1 class="article-title">Jornal do Lucão</h1>
+            <h2 class="article-subtitle">Construindo sua Imagem com Dockerfile</h2>
+            <p class="text-sm text-gray-600 font-semibold">EDIÇÃO ESPECIAL DE TECNOLOGIA: O Poder da Contêinerização com Docker</p>
+        </header>
+
+        <section class="content">
+            <p>O <strong>Dockerfile</strong> é o coração da criação de imagens Docker. Ele é um simples arquivo de texto que contém uma série de instruções para construir uma imagem de contêiner. Cada instrução no Dockerfile adiciona uma nova "camada" à imagem, tornando o processo de construção eficiente e reutilizável.</p>
+            
+            <h2>Principais Instruções do Dockerfile</h2>
+            <p>Um Dockerfile é lido de cima para baixo. Cada comando cria uma camada intermediária que é armazenada em cache, otimizando o processo.</p>
+            <ul>
+                <li><strong>FROM:</strong> Define a imagem base para começar a construção. É a primeira instrução e geralmente aponta para uma imagem oficial (ex: `python:3.9-slim`).</li>
+                <li><strong>RUN:</strong> Executa comandos no shell do contêiner durante a construção da imagem. É usado para instalar pacotes, criar diretórios, etc.</li>
+                <li><strong>COPY:</strong> Copia arquivos e diretórios do seu sistema local para o sistema de arquivos do contêiner.</li>
+                <li><strong>WORKDIR:</strong> Define o diretório de trabalho para as instruções subsequentes (como `RUN` e `CMD`).</li>
+                <li><strong>EXPOSE:</strong> Informa as portas que o contêiner irá expor em tempo de execução. Não as publica automaticamente.</li>
+                <li><strong>CMD:</strong> Fornece o comando padrão para ser executado quando o contêiner é iniciado. Pode haver apenas uma instrução `CMD` por Dockerfile.</li>
+            </ul>
+
+            <h2>Exemplo de Dockerfile para uma Aplicação Python</h2>
+            <p>Vamos supor que você tem uma aplicação Python simples, com um arquivo `app.py` e um `requirements.txt` com as dependências.</p>
+            
+            <pre><code># Usa uma imagem base oficial com Python 3.9
+FROM python:3.9-slim
+
+# Define o diretório de trabalho dentro do contêiner
+WORKDIR /app
+
+# Copia o arquivo de dependências para o contêiner
+COPY requirements.txt .
+
+# Instala as dependências
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copia o código-fonte da aplicação para o contêiner
+COPY . .
+
+# Expõe a porta que a aplicação irá usar
+EXPOSE 8080
+
+# Define o comando que será executado quando o contêiner iniciar
+CMD ["python", "app.py"]
+</code></pre>
+
+            <h2>Passos para Construir a Imagem</h2>
+            <p>Depois de criar seu Dockerfile, você usa o comando <code>docker build</code> para construir a imagem. O ponto no final do comando indica que o contexto de construção (ou seja, os arquivos a serem copiados) está no diretório atual.</p>
+
+            <pre><code>docker build -t minha-app-python .</code></pre>
+            
+            <p>Com essa imagem construída, você pode distribuí-la e executá-la em qualquer lugar, garantindo a consistência do ambiente.</p>
+        </section>
+    </div>
+</body>
+</html>

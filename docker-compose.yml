@@ -1,0 +1,8 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: mini-site-dev
+    ports:
+      - "9000:80"
+    volumes:
+      - .:/usr/share/nginx/html/
