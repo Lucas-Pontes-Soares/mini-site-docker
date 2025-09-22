@@ -10,6 +10,7 @@ Este projeto é um site de três páginas com o tema de um jornal, que foi criad
 
 A estrutura de pastas e arquivos foi pensada para um fluxo de desenvolvimento moderno, incluindo contêinerização e automação.
 
+```text
 .
 ├── .github/
 │   └── workflows/
@@ -27,6 +28,7 @@ A estrutura de pastas e arquivos foi pensada para um fluxo de desenvolvimento mo
 ├── docker-compose.yml
 ├── Dockerfile
 └── README.md
+```
 
 
 * **`.github/`**: Contém os arquivos de configuração para a **Integração Contínua** (CI) via GitHub Actions.
