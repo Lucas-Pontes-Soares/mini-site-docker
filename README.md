@@ -21,6 +21,8 @@ A estrutura de pastas e arquivos foi pensada para um fluxo de desenvolvimento mo
 │   ├── section-about-docker.html
 │   ├── section-commands.html
 │   └── section-dockerfile.html
+├── reports/
+│   └── actions-report.html
 ├── styles/
 │   └── style.css
 ├── nginx/
