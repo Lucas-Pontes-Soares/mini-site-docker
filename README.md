@@ -39,6 +39,8 @@ A estrutura de pastas e arquivos foi pensada para um fluxo de desenvolvimento mo
 
 * **`pages/`**: Diretório que contém as páginas para as seções do conteúdo.
 
+* **`reports/`**: Diretório que contém o relatorio-actions.html.
+
 * **`styles/`**: Diretório para o arquivo CSS.
 
 * **`nginx/`**: Contém a configuração do servidor web Nginx para servir a aplicação dentro de um contêiner.
