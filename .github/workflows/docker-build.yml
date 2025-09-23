@@ -4,6 +4,7 @@ on:
   push:
     branches: [ "main" ]
   pull_request:
+    branches: [ "main" ]
 
 jobs:
   build:
@@ -15,3 +16,23 @@ jobs:
 
       - name: Testar build Dockerfile
         run: docker build -t mini-site-docker .
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Copy files to a single directory
+        run: |
+          mkdir _site
+          cp -r pages/ _site/
+          cp -r reports/ _site/
+          cp -r styles/ _site/
+          cp -r images/ _site/
+          
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
