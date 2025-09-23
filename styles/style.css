@@ -124,3 +124,10 @@ code {
         column-count: 3;
     }
 }
+
+@media (max-width: 1000px) {
+    .nav-bar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

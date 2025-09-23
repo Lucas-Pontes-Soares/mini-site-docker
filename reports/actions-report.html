@@ -134,6 +134,7 @@
         }
 
         .report-image {
+            width: 100%;
             max-width: 100%;
             height: auto;
             display: block;
@@ -150,7 +151,7 @@
             border-radius: 4px;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
             .nav-bar {
                 flex-direction: column;
                 gap: 1rem;
@@ -180,7 +181,7 @@
                 <p>Este relatório detalha o status e o histórico do pipeline de Integração Contínua (CI) configurado para o projeto "Jornal Docker" utilizando **GitHub Actions**. O objetivo do CI é garantir a automação do processo de build e validação do projeto a cada alteração no código-fonte.</p>
                 <p class="report-status">Status Geral: ✅ SUCESSO</p>
 
-                <iframe src="https://drive.google.com/file/d/1x7klJvXk_eDihAz73ZgKphp2Bzm79_RA/preview" width="640" height="480" allow="autoplay"></iframe>
+                <img src="../images/actions-success.png" class="report-image" style="max-width: 920px;" />
             </div>
 
             <div class="report-section">
@@ -189,13 +190,24 @@
                 <p>Actions: <a href="https://github.com/Lucas-Pontes-Soares/mini-site-docker/actions" target="_blank" >https://github.com/Lucas-Pontes-Soares/mini-site-docker/actions</a></p>
             </div>
             <div class="report-section">
+                <h2>Detalhes do Actions</h2>
+                <p>Foram feitos 2 eventos/ações no actions, ambas deram sucesso, sem nenhum erro</p>
+                <ul>
+                    <li>Testar Build Docker - ✅ SUCESSO - Ela faz o checkout do código e testa o build do Docker</li>
+                    <li>Pages Build and Deployment - ✅ SUCESSO - Github Pages que testa, verifica e publica a página na nuvem</li>
+                </ul>
+            </div>
+
+            <img src="../images/status-actions.png" class="report-image" style="max-width: 520px;" />
+
+            <div class="report-section">
                 <h2>Detalhes da Execução</h2>
                 <p>As rotinas de build automático foram executadas com sucesso, conforme configurado no fluxo de trabalho do GitHub Actions. Todos os estágios do processo, incluindo checkout do código, instalação de dependências e construção da imagem Docker, foram concluídos sem erros.</p>
                 <p>A imagem foi construída com êxito e está pronta para implantação ou testes adicionais, garantindo que as modificações mais recentes estejam integradas e funcionando como esperado.</p>
             </div>
 
             <div class="report-section">
-                <h2>Log Detalhado da Última Execução Bem-Sucedida</h2>
+                <h2>Log Detalhado da Última Execução do Docker</h2>
                 <p>O log a seguir demonstra as etapas detalhadas da última execução bem-sucedida do build, confirmando a correta execução de cada instrução.</p>
                 <ul>
                     <li>Set up job
